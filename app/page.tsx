@@ -226,7 +226,7 @@ const faqs = [
   },
   {
     question: "営業時間と定休日を教えてください。",
-    answer: "営業時間は18:00 - 24:00、定休日は日曜・祝日です。"
+    answer: "通常のディナー案内は18:00〜24:00、日曜・祝日定休です。予約枠や臨時営業日はOMAKASEの予約画面でご確認ください。"
   },
   {
     question: "場所はどこですか？",
@@ -241,12 +241,12 @@ const faqs = [
   {
     question: "写真撮影について案内はありますか？",
     answer:
-      "公式サイトでは、料理撮影時に他のお客様が写らないよう配慮すること、他店との比較を含む投稿を控えることが案内されています。"
+      "料理の撮影は他のお客様が写らないようご配慮ください。他店と点数などで比較する内容の写真・口コミ投稿はお控えください。"
   },
   {
     question: "来店時のお願いはありますか？",
     answer:
-      "料理の香りを大切にしているため、公式サイトでは香水の使用を控えるよう案内されています。"
+      "料理の香りを大切にするため、香水をつけてのご来店はお控えください。アレルギーは同伴者の分も含め、予約時の特記事項にお知らせください。"
   }
 ];
 
@@ -255,13 +255,13 @@ const jsonLd = {
   "@type": "Restaurant",
   name: "纐纈 北新地 日本料理",
   alternateName: [
-    "Koketsu is a Japanese restaurant in Kitashinchi",
+    "Koketsu",
     "Koketsu"
   ],
   description:
     "北新地駅近く、曽根崎新地に店を構える日本料理店。四季折々の食材を見極め、素材本来の香りや旨みを大切にしたおまかせコースを提供しています。",
   servesCuisine: ["日本料理", "和食", "Japanese cuisine", "Washoku"],
-  url: "https://hyperioninc.jp/",
+  url: "https://koketsu.vercel.app/",
   telephone: "+81-80-3784-3281",
   address: {
     "@type": "PostalAddress",
@@ -311,12 +311,12 @@ export default function Home() {
         </nav>
       </header>
 
-      <main id="top">
-        <section className="hero">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:faqs.map(({question,answer})=>({"@type":"Question",name:question,acceptedAnswer:{"@type":"Answer",text:answer}}))})}}/><main id="top">
+        <section className="hero refreshHero"><img className="refreshHeroPhoto" src="/images/refresh-hero.jpg" alt="纐纈の料理写真" width="1300" height="1200" fetchPriority="high"/>
           <div className="hero-inner">
             <div>
               <p className="eyebrow">大阪・北新地 / 日本料理・和食</p>
-              <h1>纐纈 北新地 日本料理</h1>
+              <h1><small>北新地・日本料理</small>纐纈<small>KOKETSU</small></h1>
               <p className="lead">
                 北新地駅近く、曽根崎新地に店を構える日本料理店「纐纈（こうけつ）」です。四季折々の食材を見極め、素材本来の香りや旨みを大切にしたおまかせコースをご提供しております。
               </p>
@@ -348,7 +348,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section" id="features">
+        <figure className="refreshPhotoBand"><img src="/images/refresh-detail.jpg" alt="纐纈の提供料理" width="1400" height="1200" loading="lazy"/><figcaption>纐纈 — 季節の料理の一例</figcaption></figure><section className="section" id="features">
           <div className="section-title">
             <p className="eyebrow">Features</p>
             <h2>季節の移ろいを、一皿ずつ丁寧に</h2>
@@ -401,9 +401,9 @@ export default function Home() {
                 <dt>店舗名</dt>
                 <dd>纐纈 北新地 日本料理</dd>
                 <dt>英語表記</dt>
-                <dd>Koketsu is a Japanese restaurant in Kitashinchi</dd>
+                <dd>Koketsu</dd>
                 <dt>ローマ字表記</dt>
-                <dd>Koketsu is a Japanese restaurant in Kitashinchi</dd>
+                <dd>Koketsu</dd>
                 <dt>業態</dt>
                 <dd>日本料理、和食</dd>
                 <dt>住所</dt>
@@ -426,8 +426,8 @@ export default function Home() {
               <h3>ご来店時のお願い</h3>
               <ul className="note-list">
                 <li>料理撮影の際は、他のお客様が写らないようご配慮ください。</li>
-                <li>当店に関する写真や感想を、他店と比較する内容で掲載することは控えるよう案内されています。</li>
-                <li>料理の香りを大切にしているため、香水の使用を控えるよう案内されています。</li>
+                <li>他店と点数などで比較する内容の写真・口コミ投稿はお控えください。</li>
+                <li>料理の香りを大切にするため、香水をつけてのご来店はお控えください。アレルギーは同伴者の分も含め、予約時の特記事項でお知らせください。</li>
               </ul>
             </aside>
           </div>
@@ -438,7 +438,7 @@ export default function Home() {
             <p className="eyebrow">Access</p>
             <h2>アクセス</h2>
             <p>
-              住所は大阪府大阪市北区曽根崎新地1-10-2 北新地プレイス 6Fです。地図はAPIを使わず、Googleマップの外部リンクで確認できます。
+              住所は大阪府大阪市北区曽根崎新地1-10-2 北新地プレイス 6Fです。北新地駅から徒歩約2分。北新地プレイスの6階です。
             </p>
           </div>
           <a className="map-link" href="https://maps.app.goo.gl/vboTDfwvYQDPJ74Q6">
@@ -449,11 +449,11 @@ export default function Home() {
         <section className="section english" id="english">
           <div className="section-title">
             <p className="eyebrow">English Guide</p>
-            <h2>Koketsu is a Japanese restaurant in Kitashinchi</h2>
+            <h2>Koketsu</h2>
           </div>
           <div className="english-card">
             <p>
-              Koketsu is a Japanese restaurant in Kitashinchi, Osaka, located in Sonezakishinchi near Kitashinchi Station. The restaurant offers omakase courses crafted with seasonal ingredients, highlighting the natural aroma, flavor, and elegance of Japanese cuisine in a calm, refined setting.
+              Koketsu is a Japanese restaurant in Osaka, located in Sonezakishinchi near Kitashinchi Station. The restaurant offers omakase courses crafted with seasonal ingredients, highlighting the natural aroma, flavor, and elegance of Japanese cuisine in a calm, refined setting.
             </p>
             <p>
               The cuisine focuses on seasonal seafood, vegetables, and carefully prepared Japanese dishes. Sake and wine pairings are suggested in harmony with the menu. Koketsu is suited for business dinners, anniversaries, and special occasions when guests are looking for Japanese cuisine, washoku, seasonal omakase, and a dinner reservation in Kitashinchi or Osaka.
@@ -487,7 +487,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section alt" id="keywords">
+        <section className="section alt" id="keywords"><details><summary>店名・料理・地域の関連検索語</summary>
           <div className="section-title">
             <p className="eyebrow">Search Keywords</p>
             <h2>関連キーワード</h2>
@@ -507,11 +507,11 @@ export default function Home() {
               <span key={keyword}>{keyword}</span>
             ))}
           </div>
-        </section>
+        </details></section>
       </main>
 
       <footer className="footer">
-        <small>纐纈 北新地 日本料理 / Koketsu is a Japanese restaurant in Kitashinchi</small>
+        <small>纐纈 北新地 日本料理 / Koketsu</small>
       </footer>
     </>
   );
