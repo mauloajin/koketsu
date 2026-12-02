@@ -1,9 +1,10 @@
+import "./google-name.css";
 import type { Metadata } from "next";
 import "./globals.css";
 
 const siteUrl = "https://koketsu.vercel.app";
 
-export const metadata: Metadata = {
+const originalMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: "纐纈 北新地 日本料理 | 大阪・曽根崎新地の和食",
@@ -46,3 +47,5 @@ export default function RootLayout({
     </html>
   );
 }
+
+export const metadata = {...originalMetadata, title:"纐纈 北新地 日本料理", openGraph:{...originalMetadata.openGraph,title:"纐纈 北新地 日本料理"},twitter:{...originalMetadata.twitter,title:"纐纈 北新地 日本料理"}};

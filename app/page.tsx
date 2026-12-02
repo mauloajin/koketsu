@@ -1,5 +1,5 @@
 const japaneseKeywords = [
-  "纐纈",
+  "纐纈 北新地 日本料理",
   "纐纈 北新地",
   "纐纈 日本料理",
   "こうけつ 北新地",
@@ -297,10 +297,7 @@ export default function Home() {
       />
       <header className="site-header">
         <nav className="nav" aria-label="メインナビゲーション">
-          <a className="brand" href="#top">
-            <strong>纐纈</strong>
-            <span>Koketsu / Kitashinchi Japanese Restaurant</span>
-          </a>
+          <a className="brand google-store-brand" href="#top">纐纈 北新地 日本料理</a>
           <div className="nav-links">
             <a href="#features">特徴</a>
             <a href="#info">店舗情報</a>
@@ -316,7 +313,7 @@ export default function Home() {
           <div className="hero-inner">
             <div>
               <p className="eyebrow">大阪・北新地 / 日本料理・和食</p>
-              <h1><small>北新地・日本料理</small>纐纈<small>KOKETSU</small></h1>
+              <h1 className="google-store-title">{"纐纈 北新地 日本料理"}</h1>
               <p className="lead">
                 北新地駅近く、曽根崎新地に店を構える日本料理店「纐纈（こうけつ）」です。四季折々の食材を見極め、素材本来の香りや旨みを大切にしたおまかせコースをご提供しております。
               </p>
@@ -399,7 +396,7 @@ export default function Home() {
             <div className="info-box">
               <dl className="info-list">
                 <dt>店舗名</dt>
-                <dd>纐纈 北新地 日本料理</dd>
+                <dd>{"纐纈 北新地 日本料理"}</dd>
                 <dt>英語表記</dt>
                 <dd>Koketsu</dd>
                 <dt>ローマ字表記</dt>
